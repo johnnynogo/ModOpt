@@ -1,0 +1,9 @@
+Write a module counter in SystemC at RTL level, with signal ports, that has:
+
+an input clock (bool)
+inputs up and down (bool), active high and sampled on the rising edge of the clock. If both are active, the counter doesn't change.
+an input reset (bool), a synchronous reset that sets the counter to 0. Reset takes priority over up and down.
+an internal 18-bit unsigned counter that isn't visible from outside
+an output with the 16 most significant bits of the counter
+
+Use an SC_CTHREAD or an SC_THREAD. Add one line on which one you chose and how you handled reset.
