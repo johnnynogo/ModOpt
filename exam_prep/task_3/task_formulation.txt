@@ -1,0 +1,24 @@
+Given code below - Write the following:
+
+1. A module `User` that holds a **port** to the `light_if` service, with an `SC_THREAD` that calls `set(GREEN)` through the port, waits 10 s, and then calls `set(RED)` through the port.
+2. An `sc_main` that creates one `Printer` and one `User` with names, binds `User`'s port to the `Printer`, and starts the simulation.
+
+The expected output is two lines, at 0 s and 10 s, each with the Printer's name and the colour.
+
+enum color { RED=0, YELLOW=1, GREEN=2 };
+
+struct light_if : public sc_interface {
+  virtual void set(color c) = 0;
+};
+
+------------------------------------------------
+
+static const char *NAMES[] = { "RED", "YELLOW", "GREEN" };
+
+SC_MODULE(Printer), public light_if {
+  SC_CTOR(Printer) { }
+
+  virtual void set(color c) {
+    std::cout << sc_time_stamp() << " " << name() << " " << NAMES[c] << std::endl;
+  }
+};
