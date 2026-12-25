@@ -1,0 +1,15 @@
+class bus_intfc : virtual public sc_interface {
+public:
+  virtual void write(sc_uint<32> data, sc_uint<32> address) = 0;
+  virtual sc_uint<32> read(sc_uint<32> address) = 0;
+};
+
+Write a module timer that implements bus_intfc:
+
+Writing to address 0 loads the counter's start value.
+Writing to address 4 with bit 0 set starts the countdown.
+Writing to address 4 with bit 0 cleared stops the countdown and sets the output irq (sc_out<bool>) back to false.
+Reading address 8 returns the current count.
+While it runs, the counter goes down by 1 every 10 ns. When it reaches 0, it stops and sets irq to true.
+
+Add one sentence saying whether the counting process is an SC_THREAD or an SC_METHOD, and why.
